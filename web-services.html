@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light">
+  <title>Webサービス管理 | MY PORTAL</title>
+  <style>
+    :root { color-scheme: light; font-family: "Yu Gothic UI", "Hiragino Sans", Meiryo, system-ui, sans-serif; color: #242a35; background: #f6f7fa; --muted: #667085; --line: #e0e5ed; --blue: #2d4bdb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    [hidden] { display: none !important; }
+    h1, h2, p { margin: 0; }
+    button, input, select { font: inherit; }
+    button, a { touch-action: manipulation; }
+    button, .btn { min-height: 44px; border: 1px solid var(--line); border-radius: 9px; padding: 10px 15px; background: #fff; color: inherit; cursor: pointer; font-weight: 700; font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    button:hover, .btn:hover { background: #f0f3fa; }
+    button:disabled { opacity: .6; cursor: wait; }
+    .primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .primary:hover { background: #203cbe; }
+    :focus-visible { outline: 3px solid #7b91ee; outline-offset: 3px; }
+    .wrap { width: min(1184px, calc(100% - 48px)); margin: auto; }
+    header { border-bottom: 1px solid var(--line); background: #fff; }
+    .top { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    main { padding-block: 30px 48px; }
+    .hero { padding: 28px 30px; border-radius: 18px; background: #202e57; color: #fff; }
+    h1 { font-size: clamp(27px, 4vw, 38px); letter-spacing: -.03em; }
+    .hero p { margin-top: 10px; color: #dfe7ff; line-height: 1.7; }
+    .sync-line { display: flex; gap: 12px; justify-content: space-between; flex-wrap: wrap; margin: 14px 0 24px; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 12px; }
+    h2 { font-size: 21px; }
+    .muted { color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .filters { display: grid; grid-template-columns: minmax(200px, 1fr) repeat(3, minmax(120px, 190px)); gap: 10px; padding: 14px; border-bottom: 1px solid var(--line); }
+    .filters label { display: grid; gap: 4px; color: var(--muted); font-size: 12px; min-width: 0; }
+    input, select { width: 100%; min-width: 0; min-height: 44px; border: 1px solid #cdd5e1; border-radius: 8px; padding: 9px 10px; background: #fff; color: #242a35; }
+    table { width: 100%; border-collapse: collapse; text-align: left; table-layout: fixed; }
+    th, td { padding: 13px 15px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; vertical-align: top; }
+    th { background: #f8f9fc; font-size: 12px; color: var(--muted); }
+    td { font-size: 14px; line-height: 1.6; }
+    th:first-child { width: 29%; }
+    th:nth-child(2) { width: 15%; }
+    th:nth-child(3) { width: 15%; }
+    th:nth-child(4) { width: 27%; }
+    th:last-child { width: 14%; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #fbfcff; }
+    .service-button { display: block; min-height: 44px; border: 0; padding: 0; border-radius: 4px; background: transparent; color: #2844b7; text-align: left; overflow-wrap: anywhere; max-width: 100%; font-size: 15px; }
+    .service-button:hover { background: transparent; text-decoration: underline; }
+    .tag { display: inline-block; padding: 3px 8px; border-radius: 6px; background: #eaf0fd; color: #354d89; font-size: 12px; }
+    .importance { background: #f1eef7; color: #625573; }
+    .importance.high { background: #fce9e8; color: #9b342e; }
+    .importance.ended { background: #eceef1; color: #667085; }
+    .mobile-label { display: none; }
+    .empty { padding: 30px 18px; text-align: center; color: var(--muted); }
+    .foot { border-top: 1px solid var(--line); padding: 10px 15px; font-size: 12px; color: var(--muted); }
+    #message { padding: 12px 16px; margin-bottom: 16px; border-radius: 9px; background: #e9f4ed; color: #276441; }
+    #message.error { background: #fff0e7; color: #8c4823; }
+    .login { max-width: 520px; margin: 30px auto; padding: 26px; }
+    .login p { margin-block: 12px 20px; }
+    dialog { width: min(620px, calc(100% - 24px)); max-height: calc(100% - 24px); border: 1px solid var(--line); border-radius: 16px; padding: 0; color: inherit; overflow: hidden; box-shadow: 0 24px 80px #182b533b; }
+    dialog::backdrop { background: #18223d77; }
+    .detail-layout { display: flex; flex-direction: column; max-height: calc(100vh - 28px); max-height: calc(100dvh - 28px); }
+    .detail-scroll { padding: 22px; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+    #detail-title { overflow-wrap: anywhere; }
+    dl { margin: 18px 0 0; display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 12px 16px; }
+    dt { color: var(--muted); font-size: 13px; }
+    dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 14px; line-height: 1.65; }
+    #reveal { display: inline-flex; margin: 8px 0 0; }
+    .detail-actions { flex: none; padding: 12px 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 10px; }
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 28px); }
+      main { padding-top: 18px; }
+      .hero { padding: 22px; }
+      .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; }
+      .filters .search { grid-column: 1 / -1; }
+      input, select { font-size: 16px; }
+      .table-area { position: relative; padding: 10px; }
+      table, tbody { display: block; }
+      thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+      tbody { display: grid; gap: 10px; }
+      tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; border: 1px solid var(--line); padding: 12px; border-radius: 10px; }
+      td { min-width: 0; padding: 0; border: 0; }
+      td:first-child, td:nth-child(4) { grid-column: 1 / -1; }
+      .mobile-label { display: block; color: var(--muted); font-size: 12px; margin-bottom: 3px; }
+      dialog { width: calc(100% - 16px); max-width: none; }
+      .detail-scroll { padding: 18px 16px; }
+      .detail-actions { padding: 10px 16px; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+      dl { grid-template-columns: 82px minmax(0, 1fr); gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="wrap top"><a class="btn" href="./index.html">MY PORTAL</a><button id="load" class="primary" hidden disabled>データ読み込み</button></div></header>
+  <main class="wrap">
+    <section id="login" class="panel login" aria-labelledby="login-title">
+      <h1 id="login-title">Webサービス管理</h1><p id="login-message">ポータルのログイン状態を確認しています…</p>
+      <a class="btn primary" href="./index.html">ポータルを開く</a>
+    </section>
+    <div id="app" hidden>
+      <div id="message" role="status" hidden></div>
+      <div class="hero"><h1>Webサービス管理</h1><p id="source-label">Airtableのサービス一覧を、まとめて確認。</p></div>
+      <div class="sync-line"><span id="account"></span><time id="synced">未同期</time></div>
+      <section aria-labelledby="list-title">
+        <div class="section-heading"><h2 id="list-title">サービス一覧</h2><span id="total" class="muted"></span></div>
+        <div class="panel">
+          <div class="filters">
+            <label class="search">検索<input id="search" type="search" placeholder="サービス・ユーザID・メール・詳細" autocomplete="off"></label>
+            <label>種類<select id="category"><option value="">すべての種類</option></select></label>
+            <label>重要度<select id="importance"><option value="">すべての重要度</option></select></label>
+            <label>並べ替え<select id="sort"><option value="source">Airtable順</option><option value="name">サービス名順</option><option value="importance">重要度順</option><option value="registered">登録日が新しい順</option></select></label>
+          </div>
+          <div class="table-area">
+            <table role="table" aria-label="Webサービス一覧"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">サービス名</th><th role="columnheader" scope="col">種類</th><th role="columnheader" scope="col">重要度</th><th role="columnheader" scope="col">メール</th><th role="columnheader" scope="col">登録日付</th></tr></thead><tbody id="rows" role="rowgroup"></tbody></table>
+            <p id="empty" class="empty" hidden></p>
+          </div>
+          <p class="foot" id="count" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="details" aria-labelledby="detail-title">
+    <div class="detail-layout">
+      <div class="detail-scroll"><h2 id="detail-title" tabindex="-1" autofocus></h2><dl id="detail-fields"></dl></div>
+      <div class="detail-actions"><a id="airtable-record" class="btn" target="_blank" rel="noopener noreferrer">Airtableで開く</a><button id="close" type="button">閉じる</button></div>
+    </div>
+  </dialog>
+  <noscript><p class="wrap">JavaScriptを有効にしてください。</p></noscript>
+  <script src="./config.js"></script>
+  <script src="./vendor/supabase.js"></script>
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    const sourceUrl = "https://airtable.com/app4kSt3GvCAmGnyA/tblcIpXPCYDDhi42d/viw6QVIXhfPVeTyvJ";
+    const preview = new URLSearchParams(location.search).get("preview") === "1";
+    const dateTime = new Intl.DateTimeFormat("ja-JP", { dateStyle: "medium", timeStyle: "short" });
+    const collator = new Intl.Collator("ja", { numeric: true });
+    const importanceOrder = ["極重要", "重要", "通常", "不重要", "廃止"];
+    let client = null, owner, generation = 0, snapshot = null, selected = null, revealed = false;
+    const examples = [
+      { id: "preview-1", name: "サンプルショップ", category: "ECサイト", userId: "sample-user", pid: "sample-value", email: "sample@example.com", phone: "", registeredOn: "2026-01-12", importance: "通常", notes: "表示確認用の見本データ" },
+      { id: "preview-2", name: "サンプルバンク", category: "金融", userId: "sample-account", pid: "", email: "sample@example.com", phone: "000-0000-0000", registeredOn: "2025-08-04", importance: "極重要", notes: "" },
+      { id: "preview-3", name: "サンプルツール", category: "ツール", userId: "", pid: "", email: "", phone: "", registeredOn: "", importance: "重要", notes: "" }
+    ];
+
+    function element(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text !== undefined) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+    function report(text, error = false) {
+      $("message").textContent = text;
+      $("message").hidden = !text;
+      $("message").classList.toggle("error", error);
+    }
+    function setBusy(busy) {
+      $("load").disabled = busy;
+      $("load").textContent = busy ? "読み込み中…" : "データ読み込み";
+    }
+    function options(id, values) {
+      const select = $(id), previous = select.value;
+      select.replaceChildren(select.options[0]);
+      for (const value of [...new Set(values.filter(Boolean))].sort(collator.compare)) {
+        const option = element("option", value);
+        option.value = value;
+        select.append(option);
+      }
+      select.value = [...select.options].some((option) => option.value === previous) ? previous : "";
+    }
+    function cell(label, value) {
+      const td = element("td");
+      td.setAttribute("role", "cell");
+      const heading = element("span", label, "mobile-label");
+      heading.setAttribute("aria-hidden", "true");
+      td.append(heading, value);
+      return td;
+    }
+    function importanceTag(value) {
+      const style = ["極重要", "重要"].includes(value) ? " high" : value === "廃止" ? " ended" : "";
+      return element("span", value || "未登録", "tag importance" + style);
+    }
+    function render() {
+      const services = snapshot?.services ?? [];
+      const query = $("search").value.trim().normalize("NFKC").toLocaleLowerCase("ja");
+      const visible = services.filter((service) =>
+        (!$("category").value || service.category === $("category").value) &&
+        (!$("importance").value || service.importance === $("importance").value) &&
+        [service.name, service.userId, service.email, service.phone, service.notes].join(" ").normalize("NFKC").toLocaleLowerCase("ja").includes(query)
+      );
+      const rank = (value) => { const index = importanceOrder.indexOf(value); return index < 0 ? 99 : index; };
+      const sort = $("sort").value;
+      if (sort !== "source") visible.sort((a, b) => {
+        if (sort === "importance") return rank(a.importance) - rank(b.importance) || collator.compare(a.name, b.name);
+        if (sort === "registered") return (b.registeredOn || "").localeCompare(a.registeredOn || "") || collator.compare(a.name, b.name);
+        return collator.compare(a.name, b.name);
+      });
+      const rows = document.createDocumentFragment();
+      for (const service of visible) {
+        const row = element("tr");
+        row.setAttribute("role", "row");
+        const button = element("button", service.name || "名称未登録", "service-button");
+        button.type = "button";
+        button.setAttribute("aria-label", (service.name || "名称未登録") + "の詳細");
+        button.addEventListener("click", () => openDetails(service));
+        row.append(cell("サービス名", button), cell("種類", element("span", service.category || "未登録", "tag")),
+          cell("重要度", importanceTag(service.importance)), cell("メール", service.email || "—"),
+          cell("登録日付", service.registeredOn?.replaceAll("-", "/") || "—"));
+        rows.append(row);
+      }
+      $("rows").replaceChildren(rows);
+      $("empty").hidden = visible.length > 0;
+      $("empty").textContent = services.length ? "条件に一致するサービスがありません。" : snapshot
+        ? "一覧にサービスがありません。" : "「データ読み込み」でAirtableの一覧を取得できます。";
+      $("count").textContent = `${visible.length} / ${services.length} 件表示`;
+      $("total").textContent = services.length + "件";
+    }
+    function validateSnapshot(data) {
+      if (data === null) return null;
+      if (!Array.isArray(data?.services) || !Number.isFinite(Date.parse(data.synced_at))) throw new Error("format");
+      const keys = ["id", "name", "category", "userId", "pid", "email", "phone", "registeredOn", "importance", "notes"];
+      const ids = new Set();
+      for (const row of data.services) {
+        if (!row || keys.some((key) => typeof row[key] !== "string") || ids.has(row.id)) throw new Error("format");
+        ids.add(row.id);
+      }
+      return data;
+    }
+    function useSnapshot(data) {
+      closeDetails();
+      snapshot = data;
+      options("category", (data?.services ?? []).map((service) => service.category));
+      options("importance", (data?.services ?? []).map((service) => service.importance));
+      const time = data?.synced_at;
+      if (time) $("synced").dateTime = time;
+      else $("synced").removeAttribute("datetime");
+      $("synced").textContent = time ? "最終読み込み " + dateTime.format(new Date(time)) : "未同期";
+      render();
+    }
+    function renderDetails() {
+      const service = selected;
+      if (!service) return;
+      $("detail-title").textContent = service.name || "名称未登録";
+      const fields = $("detail-fields");
+      fields.replaceChildren();
+      const values = [["種類", service.category], ["重要度", service.importance], ["ユーザID", service.userId],
+        ["PID", service.pid ? (revealed ? service.pid : "••••••••") : ""], ["メール", service.email],
+        ["電話番号", service.phone], ["登録日付", service.registeredOn?.replaceAll("-", "/")], ["詳細", service.notes]];
+      for (const [label, value] of values) {
+        const dd = element("dd", value || "—");
+        if (label === "PID" && service.pid) {
+          const line = element("div");
+          const toggle = element("button", revealed ? "隠す" : "表示する");
+          toggle.id = "reveal";
+          toggle.type = "button";
+          toggle.setAttribute("aria-pressed", String(revealed));
+          toggle.addEventListener("click", () => { revealed = !revealed; renderDetails(); $("reveal").focus(); });
+          line.append(toggle);
+          dd.append(line);
+        }
+        fields.append(element("dt", label), dd);
+      }
+    }
+    function openDetails(service) {
+      selected = service;
+      revealed = false;
+      renderDetails();
+      $("airtable-record").hidden = preview;
+      $("airtable-record").href = sourceUrl + "/" + encodeURIComponent(service.id);
+      $("details").showModal();
+      $("details").querySelector(".detail-scroll").scrollTop = 0;
+    }
+    function closeDetails() {
+      if ($("details").open) $("details").close();
+      selected = null;
+      revealed = false;
+      $("detail-fields").replaceChildren();
+      $("detail-title").textContent = "";
+      $("airtable-record").removeAttribute("href");
+    }
+    async function applySession(session) {
+      const next = session?.user?.id ?? null;
+      if (owner !== undefined && owner === next) return;
+      owner = next;
+      const current = ++generation;
+      $("login").hidden = Boolean(next);
+      $("app").hidden = !next;
+      $("load").hidden = !next;
+      $("account").textContent = session?.user?.email ?? "";
+      $("login-message").textContent = "マイポータルでログインしてから、Webサービス管理を開いてください。";
+      $("search").value = "";
+      useSnapshot(null);
+      report("");
+      setBusy(Boolean(next));
+      if (!next) return;
+      try {
+        const { data, error } = await client.from("web_service_snapshots").select("services,synced_at").eq("owner_id", next).maybeSingle();
+        if (current !== generation) return;
+        if (error) throw error;
+        useSnapshot(validateSnapshot(data));
+      } catch {
+        if (current === generation) report("保存済みの一覧を取得できませんでした。接続とテーブルの設定を確認してください。", true);
+      } finally {
+        if (current === generation) setBusy(false);
+      }
+    }
+    async function refresh() {
+      if ($("load").disabled) return;
+      if (preview) {
+        useSnapshot({ services: examples, synced_at: new Date().toISOString() });
+        report("見本データを読み込みました。");
+        return;
+      }
+      if (!owner) return;
+      const current = generation;
+      setBusy(true);
+      report("Airtableから最新データを取得しています…");
+      const messages = {
+        setup: "読み込み機能の接続設定が完了していません。",
+        login: "ポータルでログインし直してください。",
+        owner: "このアカウントにはデータの読み込み権限がありません。",
+        airtable: "Airtableから取得できませんでした。権限と接続設定を確認して、もう一度お試しください。",
+        storage: "データを保存できませんでした。接続とテーブルの設定を確認してください。"
+      };
+      try {
+        const { data, error } = await client.functions.invoke("sync-web-services", { method: "POST" });
+        if (current !== generation) return;
+        if (error) {
+          const info = await error.context?.json?.().catch(() => null);
+          throw new Error(messages[info?.code] || "データを取得できませんでした。接続設定を確認して、もう一度お試しください。");
+        }
+        if (!data) throw new Error("読み込み結果を確認できませんでした。");
+        useSnapshot(validateSnapshot(data));
+        report(data.services.length + "件を読み込みました。");
+      } catch (error) {
+        if (current === generation) report(error.message === "format" ? "読み込み結果の形式を確認できませんでした。" : error.message, true);
+      } finally {
+        if (current === generation) setBusy(false);
+      }
+    }
+    $("load").addEventListener("click", refresh);
+    $("search").addEventListener("input", render);
+    for (const id of ["category", "importance", "sort"]) $(id).addEventListener("change", render);
+    $("close").addEventListener("click", closeDetails);
+    $("details").addEventListener("close", () => { selected = null; revealed = false; $("detail-fields").replaceChildren(); });
+    if (preview) {
+      $("login").hidden = true;
+      $("app").hidden = false;
+      $("load").hidden = false;
+      $("source-label").textContent = "プレビュー · 見本データ";
+      useSnapshot({ services: examples, synced_at: null });
+      setBusy(false);
+    } else {
+      const config = window.PORTAL_CONNECTION;
+      if (!config?.url || !config?.publishableKey || !window.supabase?.createClient) {
+        $("login-message").textContent = "ポータルの接続設定を読み込めませんでした。";
+      } else {
+        try {
+          client = window.supabase.createClient(config.url, config.publishableKey, {
+            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+          });
+          client.auth.onAuthStateChange((_event, session) => { setTimeout(() => { void applySession(session); }, 0); });
+        } catch {
+          $("login-message").textContent = "ポータルの接続設定を確認してください。";
+        }
+      }
+    }
+  </script>
+</body>
+</html>
