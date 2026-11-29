@@ -203,10 +203,12 @@
       .timeline-entry { display: block; padding-left: 21px; }
       .timeline-entry::before { left: 1px; }
     }
+    a.btn.portal-link { display: inline-flex; align-items: center; gap: 8px; }
+    .home-icon { width: 18px; height: 18px; flex: none; }
   </style>
 </head>
 <body>
-  <header><div class="wrap top"><a class="btn" href="./index.html">MY PORTAL</a></div></header>
+  <header><div class="wrap top"><a class="btn portal-link" href="./index.html"><svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h5v-7h4v7h5V9"/></svg><span>MY PORTAL</span></a></div></header>
   <main class="wrap">
     <section class="panel login" id="login" aria-labelledby="login-title">
       <h1 id="login-title">固定資産管理</h1>
