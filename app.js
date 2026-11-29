@@ -39,7 +39,17 @@ async function render(){
   if(link.iconPath)jobs.push(imageUrl(link.iconPath).then(url=>{if(token!==renderToken||!url)return;const img=document.createElement('img');img.className='card-background';img.src=url;img.alt='';img.onerror=()=>img.remove();a.prepend(img);}));
   const n=document.createElement('span');n.className='serial';n.textContent='PAGE '+String(index+1).padStart(2,'0');top.append(icon,n);
   const title=document.createElement('h3');title.textContent=link.title;const p=document.createElement('p');p.textContent=link.description;
-  const bottom=document.createElement('div');bottom.className='card-bottom';const dest=document.createElement('span');dest.className='destination';dest.textContent=link.url;const arrow=document.createElement('span');arrow.className='arrow';arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');bottom.append(dest,arrow);a.append(top,title,p,bottom);$('cards').append(a);
+  const bottom=document.createElement('div');bottom.className='card-bottom';const dest=document.createElement('span');dest.className='destination';dest.textContent=link.url;const arrow=document.createElement('span');arrow.className='arrow';arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');bottom.append(dest,arrow);a.append(top,title,p,bottom);
+  const entry=document.createElement('div');entry.className='page-entry';
+  const descriptionId='page-description-'+index, destinationId='page-destination-'+index;
+  p.id=descriptionId;bottom.id=destinationId;
+  const details=document.createElement('button');details.type='button';details.className='page-details-toggle';details.textContent='詳細';
+  details.setAttribute('aria-label',link.title+'の説明とリンク先');details.setAttribute('aria-expanded','false');details.setAttribute('aria-controls',descriptionId+' '+destinationId);
+  details.addEventListener('click',()=>{
+   const expanded=details.getAttribute('aria-expanded')!=='true';
+   entry.classList.toggle('details-open',expanded);details.setAttribute('aria-expanded',String(expanded));details.textContent=expanded?'閉じる':'詳細';
+  });
+  entry.append(a,details);$('cards').append(entry);
  });
  $('count').textContent=query?count+' / '+c.links.length:String(c.links.length);$('empty').hidden=count>0;$('empty').textContent=c.links.length?'該当するページがありません。':'リンクを追加してください。';
  document.body.style.removeProperty('--wallpaper');if(c.backgroundPath)jobs.push(imageUrl(c.backgroundPath).then(url=>{if(token===renderToken&&url)document.body.style.setProperty('--wallpaper','url('+JSON.stringify(url)+')');}));

@@ -10,7 +10,7 @@ body{min-height:100vh}body::before{content:'';position:fixed;inset:0;z-index:-1;
 .loading-panel{min-height:45vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:40px 20px;color:var(--muted)}.loading-panel p{margin:0;font-size:.95rem}.loading-spinner{width:32px;height:32px;border:3px solid #dfe5f4;border-top-color:var(--blue);border-radius:50%;animation:portal-spin .85s linear infinite}@keyframes portal-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.loading-spinner{animation:none}}
 
 /* Compact cards in the page list */
-#cards > .card {
+#cards .card {
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr);
   grid-template-rows: auto auto auto;
@@ -29,6 +29,44 @@ body{min-height:100vh}body::before{content:'';position:fixed;inset:0;z-index:-1;
 #cards .destination { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #cards .arrow { font-size: 18px; line-height: 1; }
 @media (max-width: 650px) {
-  #cards > .card { grid-template-columns: 32px minmax(0, 1fr); gap: 4px 10px; min-height: 110px; padding: 12px 14px; }
+  #cards .card { grid-template-columns: 32px minmax(0, 1fr); gap: 4px 10px; min-height: 110px; padding: 12px 14px; }
   #cards .icon { width: 32px; height: 32px; border-radius: 9px; font-size: 19px; }
+}
+
+/* Page descriptions are revealed on interaction */
+#cards { align-items: start; }
+#cards .page-entry { position: relative; min-width: 0; }
+#cards .card { grid-template-rows: auto; }
+#cards .card-top { grid-row: 1; align-self: center; }
+#cards .card p, #cards .card-bottom { display: none; }
+#cards .card:focus-visible p:not(:empty),
+#cards .details-open .card p:not(:empty) { display: block; }
+#cards .card:focus-visible .card-bottom,
+#cards .details-open .card-bottom { display: flex; }
+#cards .card:focus-visible .card-top,
+#cards .details-open .card-top { align-self: start; }
+#cards .destination { overflow: visible; text-overflow: clip; white-space: normal; }
+#cards .page-details-toggle { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  #cards .page-entry:hover .card p:not(:empty) { display: block; }
+  #cards .page-entry:hover .card-bottom { display: flex; }
+  #cards .page-entry:hover .card-top { align-self: start; }
+}
+@media (hover: none), (pointer: coarse) {
+  #cards .card { padding-right: 76px; }
+  #cards .page-details-toggle {
+    display: inline-flex;
+    position: absolute;
+    top: 12px;
+    right: 10px;
+    align-items: center;
+    justify-content: center;
+    min-width: 50px;
+    min-height: 44px;
+    padding: 8px;
+    background: #ffffffed;
+    border-color: #d9dfeb;
+    font-size: .75rem;
+    z-index: 2;
+  }
 }
