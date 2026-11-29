@@ -136,12 +136,14 @@
     #session-label { margin-block: 12px 0; overflow-wrap: anywhere; }
 
     a.btn { display: inline-block; text-decoration: none; border-radius: 8px; }
+    a.btn.portal-link { display: inline-flex; align-items: center; gap: 8px; }
+    .home-icon { width: 18px; height: 18px; flex: none; }
   </style>
 </head>
 <body>
   <header>
     <div class="top wrap">
-      <a class="btn" href="./index.html">MY PORTAL</a>
+      <a class="btn portal-link" href="./index.html"><svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h5v-7h4v7h5V9"/></svg><span>MY PORTAL</span></a>
       <div class="actions" id="account-actions" hidden>
         <button class="btn primary" id="add" type="button">＋ 契約を追加</button>
       </div>
