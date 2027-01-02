@@ -1,0 +1,9 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ルートヒストリー：年の追加方法</title><style>body{font:15px/1.8 system-ui,sans-serif;color:#18313d;background:#f3f6f7;margin:0;padding:24px}main{max-width:1000px;margin:auto;background:white;padding:24px;border-radius:10px}a{color:#126b86}h1{font-size:25px}h2{font-size:20px;margin-top:32px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #dae3e7;padding:8px;text-align:left;white-space:nowrap}pre{overflow:auto;background:#edf2f4;padding:16px}code{overflow-wrap:anywhere}@media(max-width:600px){body{padding:8px}main{padding:16px}}</style></head><body><main><a href="index.html">全期間の地図に戻る</a><h1>ルートヒストリーの更新方法</h1>
+<p>index.html に全期間の地図と集計、年別の入口が表示されます。2023年11月と12月は2024年版に含まれています。従来の index.html#year=2024 のようなリンクも使えます。</p>
+<h2>新しい年の追加</h2>
+<p>1. 追加する年のGPXを集計して、従来と同じ形式で年別地図、旅行別地図、レポートを作成します。記録日の重複と旅行期間を確認してください。</p>
+<p>2. 新しい年のフォルダーを作成し、years.js に year、status、page、report を登録します。page と report は index.html からの相対パスです。</p>
+<p>3. 元の制作環境ではポータルサイトのルートから node work/route-overview/build.cjs を実行します。登録済み年別HTMLの DATA から overview/routes.js の全ルート・集計と、各年へのリンクを再生成します。生成用スクリプトは公開用ZIPの外に保管します。</p>
+<p>4. 全期間と各年の集計が一致することを確認し、overview フォルダーと各年のファイルを含めてZIPを更新してください。GPX原本を公開用ファイルに入れないでください。</p>
+<h2>集計の読み方</h2>
+<p>距離は各年の有効な区間を小数点以下まで合算してから丸めています。日数は日本時間の記録日を数え、推定移動時間からは停止・微動を除いています。都道府県数には通過地点を含み、境界・水域は除いています。</p></main></body></html>

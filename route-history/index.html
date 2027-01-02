@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ルートヒストリー｜全期間の地図</title>
+<link rel="stylesheet" href="overview/leaflet.css">
+<link rel="stylesheet" href="overview/home.css">
+<script defer src="years.js"></script>
+<script defer src="overview/leaflet.js"></script>
+<script defer src="overview/routes.js"></script>
+<script defer src="overview/home.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="path" viewBox="0 0 24 24"><circle cx="5" cy="18" r="3"/><circle cx="19" cy="6" r="3"/><path d="M8 18h10a3 3 0 0 0 0-6H6a3 3 0 0 1 0-6h10"/></symbol>
+ <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h2m3 0h2m-7 3h2"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="bag" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="14" rx="3"/><path d="M9 6V3h6v3M7 7v13M17 7v13"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+ <symbol id="fit" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="2.5"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+</svg>
+<header>
+ <div class="wrap head"><h1><svg><use href="#path"/></svg>ルートヒストリー</h1>
+ <div class="period"><svg><use href="#calendar"/></svg><span id="period"></span></div></div>
+</header>
+<main class="wrap">
+ <section class="atlas" aria-label="全期間の移動ルートと集計">
+  <div id="map" role="region" aria-label="全期間のルート地図"></div>
+  <section class="totals" aria-label="全期間の集計">
+   <h2>総記録距離</h2>
+   <div class="distance"><strong id="distance">—</strong> km</div>
+   <dl>
+    <div><dt><svg><use href="#calendar"/></svg>記録日数</dt><dd><b id="days">—</b> 日</dd></div>
+    <div><dt><svg><use href="#clock"/></svg>推定移動時間</dt><dd><b id="hours">—</b> 時間</dd></div>
+    <div><dt><svg><use href="#bag"/></svg>宿泊旅行</dt><dd><b id="trips">—</b> 回</dd></div>
+    <div><dt><svg><use href="#pin"/></svg>記録地域</dt><dd><b id="prefs">—</b> 都道府県</dd></div>
+   </dl>
+  </section>
+  <div class="legend" aria-label="移動手段の凡例">
+   <span><i class="walk"></i>徒歩</span><span><i class="train"></i>鉄道</span><span><i class="car"></i>車・バス</span><span><i class="unknown"></i>未判定</span><span><i class="stop"></i>停止・微動</span>
+  </div>
+  <button type="button" id="reset" aria-label="全ルートを表示" title="全ルートを表示"><svg><use href="#fit"/></svg></button>
+  <div id="warning" role="status" hidden>背景地図を読み込めません。ルートと都道府県の境界を表示しています。</div>
+ </section>
+ <noscript>地図と集計を表示するにはJavaScriptを有効にしてください。</noscript>
+ <section class="archive" id="years">
+  <h2>年別の記録</h2>
+  <nav id="cards" aria-label="各年の地図と統計"></nav>
+ </section>
+ <footer>GPXに記録された区間を集計しています。記録地域は通過を含みます。移動手段は駅・線路・道路と前後の移動から推定しています。<a href="THIRD_PARTY_NOTICES.txt">地図データの出典</a></footer>
+</main>
+</body>
+</html>
